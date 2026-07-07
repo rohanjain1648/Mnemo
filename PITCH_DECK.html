@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Mnemo — Pitch Deck</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  :root{
+    --bg:#05060f; --surface:#0c0e1c; --ink:#e8eaf5; --ink-dim:#9aa0c0; --ink-faint:#666c8f;
+    --rule:#23273f; --rule-strong:#343a5c;
+    --violet:#9c85ff; --cyan:#48d8ee; --green:#4fe3ad; --blue:#7fb0ff; --amber:#fbbf24; --coral:#fb7185;
+    --violet-bg:#9c85ff22; --cyan-bg:#48d8ee1c; --green-bg:#4fe3ad1c; --blue-bg:#7fb0ff1c; --amber-bg:#fbbf241c; --coral-bg:#fb71851f;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --mono: ui-monospace,"Cascadia Code","JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+    --page-w: 210mm; --page-h: 297mm;
+  }
+  *{box-sizing:border-box;}
+  html,body{ margin:0; background:#02030a; color:var(--ink); font-family:var(--serif); -webkit-font-smoothing:antialiased; }
+  ::selection{ background:var(--violet-bg); color:var(--ink); }
+
+  .toolbar{
+    position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:center; gap:14px;
+    padding:14px 18px; background:#0a0c17ee; backdrop-filter:blur(6px); border-bottom:1px solid var(--rule);
+    font-family:var(--mono); font-size:0.82rem; color:var(--ink-dim);
+  }
+  .toolbar b{ color:var(--ink); }
+  .toolbar button{
+    font-family:var(--mono); font-size:0.8rem; color:#05060f; background:var(--violet); border:none;
+    padding:8px 16px; border-radius:6px; cursor:pointer; font-weight:600; letter-spacing:0.02em;
+  }
+  .toolbar button:hover{ filter:brightness(1.08); }
+  .toolbar button:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
+
+  .deck{ display:flex; flex-direction:column; align-items:center; gap:34px; padding:40px 16px 80px; }
+
+  .slide{
+    width:var(--page-w); height:var(--page-h); flex:none; position:relative; overflow:hidden;
+    background:
+      radial-gradient(1100px 500px at 82% -10%, #7c5cff14, transparent 60%),
+      radial-gradient(900px 480px at -10% 108%, #22d3ee12, transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    padding:16mm 17mm 14mm;
+    display:flex; flex-direction:column;
+    box-shadow:0 30px 70px -30px #000000cc, 0 0 0 1px var(--rule);
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .slide::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image: radial-gradient(1px 1px at 12% 20%, #ffffff22 50%, transparent 51%),
+                       radial-gradient(1px 1px at 78% 64%, #ffffff1a 50%, transparent 51%),
+                       radial-gradient(1.4px 1.4px at 40% 82%, #ffffff22 50%, transparent 51%),
+                       radial-gradient(1px 1px at 90% 15%, #ffffff18 50%, transparent 51%);
+  }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:9.5pt; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--ink-faint); display:flex; align-items:center; gap:10px; margin-bottom:auto;
+  }
+  .eyebrow .n{ color:var(--violet); }
+  .eyebrow::after{ content:""; flex:1; height:1px; background:var(--rule); }
+
+  .slide h1{
+    font-family:var(--serif); font-weight:600; font-size:30pt; line-height:1.08; letter-spacing:-0.01em;
+    margin:14px 0 6px; text-wrap:balance; color:var(--ink);
+  }
+  .slide h2{
+    font-family:var(--serif); font-weight:600; font-size:19pt; line-height:1.15; letter-spacing:-0.005em;
+    margin:10px 0 14px; text-wrap:balance; color:var(--ink);
+  }
+  .dek{ font-family:var(--serif); font-style:italic; font-size:12.5pt; color:var(--ink-dim); max-width:62ch; margin:0 0 6mm; }
+  .body-text{ font-size:11.3pt; line-height:1.62; color:var(--ink-dim); max-width:66ch; }
+  .body-text b{ color:var(--ink); font-weight:600; }
+  .body-text code{ font-family:var(--mono); font-size:0.88em; color:var(--cyan); }
+  .body-text s{ color:var(--ink-faint); }
+
+  .foot{
+    margin-top:auto; padding-top:6mm; border-top:1px solid var(--rule);
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:var(--mono); font-size:8.3pt; color:var(--ink-faint); letter-spacing:0.03em;
+  }
+  .foot .mark{ display:flex; align-items:center; gap:7px; }
+  .foot .mark i{ width:6px; height:6px; border-radius:50%; background:var(--violet); display:inline-block; }
+
+  .stack-chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10mm; }
+  .stack-chips span{
+    font-family:var(--mono); font-size:9pt; color:var(--ink-dim); border:1px solid var(--rule-strong);
+    border-radius:999px; padding:4px 12px;
+  }
+
+  .ledger{ border:1px solid var(--rule); border-radius:8px; background:var(--surface); margin:4mm 0; }
+  .ledger-head{
+    display:flex; justify-content:space-between; padding:8px 14px; border-bottom:1px solid var(--rule);
+    font-family:var(--mono); font-size:8pt; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint);
+  }
+  .line{
+    display:grid; grid-template-columns:26px 60px 1fr; gap:10px; padding:7px 14px;
+    font-family:var(--mono); font-size:8.8pt; line-height:1.5; border-bottom:1px dashed var(--rule);
+  }
+  .line:last-child{ border-bottom:none; }
+  .line .t{ color:var(--ink-faint); }
+  .line .who{ color:var(--violet); font-weight:600; }
+  .line .txt{ color:var(--ink-dim); }
+  .line.flag{ background:var(--coral-bg); }
+  .line.flag .who{ color:var(--coral); }
+  .line.flag .txt{ color:var(--ink); }
+  .line.good{ background:var(--green-bg); }
+  .line.good .who{ color:var(--green); }
+  .line.good .txt{ color:var(--ink); }
+  .flag-tag{
+    display:inline-block; font-family:var(--mono); font-size:7pt; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--coral); border:1px solid var(--coral); border-radius:999px; padding:1px 7px; margin-left:6px;
+  }
+  .ok-tag{
+    display:inline-block; font-family:var(--mono); font-size:7pt; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--green); border:1px solid var(--green); border-radius:999px; padding:1px 7px; margin-left:6px;
+  }
+  .connector{ padding:6px 14px 10px 96px; font-family:var(--mono); font-size:8.3pt; color:var(--coral); }
+  .connector::before{ content:"⤷ "; }
+  .connector.g{ color:var(--green); }
+
+  .diagram{ border:1px solid var(--rule); border-radius:8px; background:var(--surface); padding:14px; margin:5mm 0; }
+  .dg-row{ display:flex; gap:8px; align-items:stretch; }
+  .dg-col{ display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center; }
+  .dg-box{
+    border:1px solid var(--rule-strong); border-radius:7px; padding:8px 10px; background:var(--bg);
+    font-family:var(--mono); font-size:7.6pt; color:var(--ink-dim); line-height:1.4;
+  }
+  .dg-box b{ display:block; color:var(--ink); font-size:9pt; margin-bottom:2px; font-family:var(--serif); font-weight:600; }
+  .dg-box.violet{ border-color:var(--violet); background:var(--violet-bg); }
+  .dg-box.cyan{ border-color:var(--cyan); background:var(--cyan-bg); }
+  .dg-box.green{ border-color:var(--green); background:var(--green-bg); }
+  .dg-box.blue{ border-color:var(--blue); background:var(--blue-bg); }
+  .dg-box.amber{ border-color:var(--amber); background:var(--amber-bg); }
+  .dg-box.coral{ border-color:var(--coral); background:var(--coral-bg); }
+  .dg-arrow{ display:flex; align-items:center; justify-content:center; color:var(--ink-faint); font-size:13pt; min-width:12px; }
+  .dg-note{ font-family:var(--mono); font-size:7.5pt; color:var(--ink-faint); margin-top:10px; }
+
+  .verbs{ display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:5mm 0; }
+  .verb{ border:1px solid var(--rule); border-radius:8px; padding:11px 13px; background:var(--surface); border-top:3px solid var(--c); }
+  .verb h3{ margin:0 0 4px; font-size:11.5pt; font-family:var(--serif); display:flex; align-items:center; gap:8px; }
+  .verb .dot{ width:7px; height:7px; border-radius:50%; background:var(--c); flex:none; }
+  .verb .fn{ font-family:var(--mono); font-size:7.6pt; color:var(--ink-faint); margin-bottom:6px; }
+  .verb p{ font-size:9pt; color:var(--ink-dim); margin:0; line-height:1.5; }
+  .verb.v1{ --c:var(--violet); } .verb.v2{ --c:var(--cyan); } .verb.v3{ --c:var(--green); } .verb.v4{ --c:var(--coral); }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:8px 16px; margin:4mm 0 2mm; font-family:var(--mono); font-size:8.5pt; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; color:var(--ink-dim); }
+  .legend i{ width:8px; height:8px; border-radius:50%; display:inline-block; background:var(--c); }
+  .legend .l1{--c:var(--violet)} .legend .l2{--c:var(--coral)} .legend .l3{--c:var(--green)}
+  .legend .l4{--c:var(--blue)} .legend .l5{--c:var(--amber)} .legend .l6{--c:var(--cyan)}
+
+  .stats{ display:flex; border:1px solid var(--rule); border-radius:8px; overflow:hidden; margin:5mm 0; }
+  .stat{ flex:1; padding:11px 10px; text-align:center; background:var(--surface); }
+  .stat + .stat{ border-left:1px solid var(--rule); }
+  .stat .n{ font-family:var(--mono); font-size:10.5pt; color:var(--ink); }
+  .stat .l{ font-family:var(--mono); font-size:7pt; letter-spacing:0.05em; text-transform:uppercase; color:var(--ink-faint); margin-top:3px; }
+
+  .kv{ display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:5mm 0; font-size:10pt; }
+  .kv dt{ font-family:var(--mono); font-size:8.5pt; color:var(--violet); white-space:nowrap; padding-top:2px; }
+  .kv dd{ margin:0; color:var(--ink-dim); line-height:1.55; }
+  .kv dd code{ font-family:var(--mono); font-size:0.86em; color:var(--cyan); }
+
+  ul.tick{ margin:4mm 0; padding:0; list-style:none; }
+  ul.tick li{ position:relative; padding-left:20px; margin-bottom:8px; font-size:10.6pt; color:var(--ink-dim); line-height:1.5; }
+  ul.tick li::before{ content:"→"; position:absolute; left:0; color:var(--violet); }
+
+  .criteria{ display:flex; flex-direction:column; gap:8px; margin:5mm 0; }
+  .criteria .row{
+    display:grid; grid-template-columns:14px 1fr; gap:10px; align-items:start; padding:9px 12px;
+    border:1px solid var(--rule); border-radius:8px; background:var(--surface);
+  }
+  .criteria .row i{ width:8px; height:8px; border-radius:50%; background:var(--green); margin-top:5px; }
+  .criteria .row b{ display:block; font-size:9.6pt; color:var(--ink); margin-bottom:2px; }
+  .criteria .row span{ font-size:9pt; color:var(--ink-dim); line-height:1.45; }
+
+  .ctx-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:4mm 0; }
+  .ctx-chips span{
+    font-family:var(--mono); font-size:8pt; color:var(--ink); border:1px solid var(--rule-strong);
+    border-radius:999px; padding:4px 10px; display:inline-flex; align-items:center; gap:6px;
+  }
+  .ctx-chips i{ width:6px; height:6px; border-radius:50%; display:inline-block; }
+
+  .cover-title{ font-size:52pt; font-weight:600; letter-spacing:-0.015em; margin:0 0 8px; line-height:1; }
+  .cover-mark{ font-family:var(--mono); font-size:9.5pt; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-faint); }
+  .cover-center{ display:flex; flex-direction:column; align-items:flex-start; justify-content:center; flex:1; }
+  .bignum{ font-family:var(--serif); font-size:120pt; line-height:0.8; right:14mm; top:14mm; position:absolute; font-weight:600; -webkit-text-stroke:1px var(--rule-strong); color:transparent; }
+
+  @media print{
+    .toolbar{ display:none !important; }
+    html,body{ background:#fff; }
+    .deck{ padding:0; gap:0; }
+    .slide{ box-shadow:none; page-break-after:always; break-after:page; margin:0; }
+    .slide:last-child{ page-break-after:auto; break-after:auto; }
+    @page{ size:210mm 297mm; margin:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <span>Mnemo — Pitch Deck · <b>12 pages</b> · A4 portrait</span>
+  <button onclick="window.print()">⬇ Save as PDF</button>
+  <span>Print dialog → enable “Background graphics” for full color</span>
+</div>
+
+<div class="deck">
+
+  <!-- 1 — COVER -->
+  <section class="slide">
+    <div class="bignum">01</div>
+    <div class="eyebrow"><span class="n">QwenCloud Hackathon</span> — Track 1: MemoryAgent</div>
+    <div class="cover-center">
+      <div class="cover-mark">a personal memory agent</div>
+      <h1 class="cover-title">Mnemo</h1>
+      <p class="dek">Remembers you. Forgets what's outdated. Recalls only what matters.</p>
+      <div class="stack-chips">
+        <span>Qwen</span><span>Alibaba Cloud</span><span>Cognee</span><span>FastAPI</span><span>React Three Fiber</span>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="mark"><i></i>Mnemo</span>
+      <span>Track 1 — MemoryAgent · 01 / 12</span>
+    </div>
+  </section>
+
+  <!-- 2 — THE PROBLEM -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">01</span>The problem</div>
+    <h2>Most assistants have amnesia between sessions.</h2>
+    <p class="body-text">
+      Tell one you're allergic to peanuts on Monday; by Friday, it's forgotten. They hoard every
+      word you've ever said, but can't tell you which three things actually matter right now.
+    </p>
+    <p class="body-text">
+      Worse — they never notice when your preferences change. Go from vegetarian to pescatarian,
+      and a naive memory system just stacks a second, contradictory fact on top of the first and
+      hopes for the best. Nothing gets forgotten; nothing gets prioritized.
+    </p>
+    <p class="body-text">
+      Mnemo is the memory layer that accumulates experience, forgets what's outdated, and recalls
+      the right thing at the right moment — a real agent, not a chat log with a database attached.
+    </p>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>02 / 12</span></div>
+  </section>
+
+  <!-- 3 — THE INSIGHT -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">02</span>The insight</div>
+    <h2>The track asks for exactly three things.</h2>
+    <div class="criteria">
+      <div class="row"><i></i><div><b>Efficient memory storage & retrieval</b><span>Cognee's hybrid graph + vector store — <code>remember()</code> / <code>recall()</code>.</span></div></div>
+      <div class="row"><i></i><div><b>Timely forgetting of outdated information</b><span>Supersession — a new memory can explicitly retire an old one on the same subject.</span></div></div>
+      <div class="row"><i></i><div><b>Recalling critical memories within limited context</b><span>A ranked, budgeted selection — not the whole memory store dumped into every prompt.</span></div></div>
+    </div>
+    <p class="body-text">
+      Cognee's API — <code>add</code> / <code>search</code> / <code>cognify</code> / <code>prune</code> —
+      already maps to the first criterion cleanly. The other two aren't free: deciding what's
+      outdated, and what's worth loading right now, is the actual product Mnemo builds.
+    </p>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>03 / 12</span></div>
+  </section>
+
+  <!-- 4 — WHAT MNEMO DOES -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">03</span>The product</div>
+    <h2>What Mnemo does.</h2>
+    <p class="body-text">
+      A chat agent with persistent memory. Every message runs through one loop:
+      <b>remember → check for outdated info → recall the critical few → reply.</b>
+    </p>
+    <dl class="kv">
+      <dt>Reasoning</dt><dd><b style="color:var(--ink)">Qwen</b>, via Alibaba Cloud Model Studio (DashScope) — <code>qwen-turbo</code> fast, <code>qwen-plus</code> for judgment and replies.</dd>
+      <dt>Memory</dt><dd><b style="color:var(--ink)">Cognee</b> — hybrid graph + vector, local by default, no external DB to provision.</dd>
+      <dt>Landing <code>/</code></dt><dd>Explains the pitch and the four operations as agent mechanics.</dd>
+      <dt>Studio <code>/studio</code></dt><dd>Conversation · memory profile · 3D memory graph · recalled-context panel — three columns, live over WebSocket.</dd>
+    </dl>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>04 / 12</span></div>
+  </section>
+
+  <!-- 5 — LIVE DEMO: THE MOMENT -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">04</span>Live demo</div>
+    <h2>The two moments that matter.</h2>
+    <div class="ledger">
+      <div class="ledger-head"><span>Onboarding Alex — personal assistant</span><span>turn 2, 5, 6</span></div>
+      <div class="line"><span class="t">02</span><span class="who">Alex</span><span class="txt">A couple of things to remember: I'm vegetarian, and I'm allergic to peanuts.</span></div>
+      <div class="line flag"><span class="t">05</span><span class="who">Alex</span><span class="txt">Actually, update that — I've started eating fish, I'm pescatarian now.<span class="flag-tag">⟲ supersedes turn 2</span></span></div>
+      <div class="line good"><span class="t">06</span><span class="who">Alex</span><span class="txt">What should I grab for lunch near the office?<span class="ok-tag">⊹ 3 memories recalled</span></span></div>
+    </div>
+    <div class="connector">memory updated — diet: “vegetarian” → “pescatarian” · not duplicated, replaced</div>
+    <div class="connector g">recalled: diet, peanut allergy, coffee preference — nothing else</div>
+    <p class="body-text">Both moments visible live: a struck-through memory card, and a context panel showing exactly what got loaded.</p>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>05 / 12</span></div>
+  </section>
+
+  <!-- 6 — ARCHITECTURE -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">05</span>Architecture</div>
+    <h2>One agent loop, every turn.</h2>
+    <div class="diagram">
+      <div class="dg-row">
+        <div class="dg-col"><div class="dg-box"><b>Studio</b>Composer → POST /api/message</div></div>
+        <div class="dg-arrow">→</div>
+        <div class="dg-col"><div class="dg-box"><b>FastAPI</b>MemoryAgent.chat()</div></div>
+        <div class="dg-arrow">→</div>
+        <div class="dg-col">
+          <div class="dg-box violet"><b>remember()</b>cognee.add</div>
+          <div class="dg-box coral"><b>judge_supersession()</b>qwen-plus</div>
+          <div class="dg-box cyan"><b>select_context()</b>rank + budget</div>
+        </div>
+        <div class="dg-arrow">→</div>
+        <div class="dg-col">
+          <div class="dg-box blue"><b>alibaba_cloud.py</b>DashScope client</div>
+          <div class="dg-box green"><b>broadcast()</b>WebSocket → every tab</div>
+        </div>
+      </div>
+      <div class="dg-note">backend/app/pipeline.py — MemoryAgent.chat()</div>
+    </div>
+    <p class="body-text">
+      Every LLM call — extraction, supersession judgment, replies, Q&A — flows through the single
+      DashScope client built in <code>alibaba_cloud.py</code>. No other model provider anywhere.
+    </p>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>06 / 12</span></div>
+  </section>
+
+  <!-- 7 — STORAGE & RETRIEVAL -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">06</span>Criterion 1</div>
+    <h2>Efficient storage & retrieval.</h2>
+    <div class="verbs">
+      <div class="verb v1"><h3><span class="dot"></span>remember</h3><div class="fn">cognee.add(dataset="mnemo")</div><p>Every message, distilled into durable memories — preference, constraint, goal, fact.</p></div>
+      <div class="verb v2"><h3><span class="dot"></span>recall</h3><div class="fn">cognee.search(GRAPH_COMPLETION | TEMPORAL)</div><p>Auto-routed across the graph — powers the Ask box and Q&A.</p></div>
+      <div class="verb v3"><h3><span class="dot"></span>improve</h3><div class="fn">cognee.cognify(...)</div><p>Batched every 4 messages + at end-of-session — the graph gets richer over time.</p></div>
+      <div class="verb v4"><h3><span class="dot"></span>forget</h3><div class="fn">cognee.prune.prune_data()</div><p>“Off the record” prunes a message and its memories entirely.</p></div>
+    </div>
+    <p class="body-text">
+      Local by default — SQLite + LanceDB, local <code>fastembed</code> embeddings. Nothing
+      external to provision to get a working hybrid memory store.
+    </p>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>07 / 12</span></div>
+  </section>
+
+  <!-- 8 — CONTEXT-BUDGETED RECALL -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">07</span>Criterion 2</div>
+    <h2>Recalling critical memories in a limited window.</h2>
+    <p class="body-text">
+      <code>select_context()</code> scores every active memory by <b>relevance</b> to the current
+      message, <b>importance</b> (constraints and preferences score highest), and <b>recency</b> —
+      then keeps only the top <code>CONTEXT_BUDGET</code>. Not search-and-hope: a deliberate,
+      inspectable ranking.
+    </p>
+    <p class="body-text">Query: <i>“What should I grab for lunch near the office?”</i> — recalled into context:</p>
+    <div class="ctx-chips">
+      <span><i style="background:var(--coral)"></i>pescatarian, no peanuts</span>
+      <span><i style="background:var(--violet)"></i>dark roast, no sugar</span>
+      <span><i style="background:var(--green)"></i>Tokyo trip, October</span>
+    </div>
+    <p class="body-text">
+      Everything else Mnemo knows about Alex — the Python/Go stack, the 7am workouts — is real,
+      stored, and simply irrelevant here, so it never enters the prompt. That's the whole point:
+      the window stays small on purpose.
+    </p>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>08 / 12</span></div>
+  </section>
+
+  <!-- 9 — TIMELY FORGETTING -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">08</span>Criterion 3</div>
+    <h2>Timely forgetting of outdated information.</h2>
+    <p class="body-text">
+      <code>judge_supersession()</code> checks every new memory against prior memories on the same
+      subject. A genuine replacement — not just additional detail — marks the old memory
+      <code>superseded_by</code> the new one.
+    </p>
+    <div class="legend" style="margin-top:2mm;">
+      <span class="l3"><i></i>active memory</span>
+      <span class="l2"><i></i>superseded (forgotten)</span>
+    </div>
+    <p class="body-text">
+      <s>“User is vegetarian”</s> → <b style="color:var(--ink)">“User is pescatarian, eats fish”</b>
+      — the old statement is struck through in the memory profile and shown with a dashed
+      “replaces” edge in the 3D graph, not silently deleted or silently duplicated. Explicit
+      “don't store this” prunes a memory outright instead of superseding it.
+    </p>
+    <p class="body-text">
+      This is what keeps every future recall accurate — a stale memory can never win the ranking
+      in <code>select_context()</code> because it's no longer active.
+    </p>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>09 / 12</span></div>
+  </section>
+
+  <!-- 10 — QWEN ON ALIBABA CLOUD -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">09</span>Qwen on Alibaba Cloud</div>
+    <h2>One proof file. Every call.</h2>
+    <p class="body-text">
+      <code>backend/app/alibaba_cloud.py</code> is the single place the LLM client is built —
+      an OpenAI-compatible client pointed at Alibaba Cloud Model Studio's DashScope endpoint.
+    </p>
+    <div class="diagram">
+      <div class="dg-row">
+        <div class="dg-col"><div class="dg-box cyan"><b>qwen-turbo</b>fast — per-message memory extraction</div></div>
+        <div class="dg-arrow">+</div>
+        <div class="dg-col"><div class="dg-box violet"><b>qwen-plus</b>reasoning — supersession, replies, Q&A</div></div>
+      </div>
+      <div class="dg-note">dashscope-intl.aliyuncs.com/compatible-mode/v1 — the officially documented OpenAI-compatible mode</div>
+    </div>
+    <p class="body-text">
+      No other model provider exists anywhere in the codebase. The backend itself runs on an
+      Alibaba Cloud ECS instance — deployment proven in a separate recording per the submission
+      requirements, linked alongside this deck.
+    </p>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>10 / 12</span></div>
+  </section>
+
+  <!-- 11 — RELIABILITY & WHAT'S NEXT -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">10</span>Reliability & what's next</div>
+    <h2>The honest list, not the sales pitch.</h2>
+    <div class="stats">
+      <div class="stat"><div class="n">no key</div><div class="l">deterministic heuristics keep the loop running</div></div>
+      <div class="stat"><div class="n">no cognee</div><div class="l">status → “degraded,” agent still replies</div></div>
+      <div class="stat"><div class="n">bad json</div><div class="l">regex-rescued from the raw response</div></div>
+    </div>
+    <ul class="tick">
+      <li><b>No export button yet.</b> Every archived session is already in <code>/api/state</code> — a UI for it is a small follow-up.</li>
+      <li><b>Single-process state.</b> Live conversation state lives in-process; fine for a demo, not yet multi-tenant.</li>
+      <li><b>No auth.</b> Every route is open — needed before any real deployment.</li>
+    </ul>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>11 / 12</span></div>
+  </section>
+
+  <!-- 12 — CLOSING -->
+  <section class="slide">
+    <div class="eyebrow"><span class="n">11</span>Closing</div>
+    <div class="cover-center">
+      <h2 style="font-size:24pt;">Remembers what matters.<br/>Forgets what's outdated.<br/>Gets sharper every session.</h2>
+      <dl class="kv" style="margin-top:10mm;">
+        <dt>Code</dt><dd>Public repository, MIT-licensed.</dd>
+        <dt>Track</dt><dd>QwenCloud Hackathon — Track 1: MemoryAgent</dd>
+        <dt>Stack</dt><dd>Qwen · Alibaba Cloud · Cognee · FastAPI · React Three Fiber</dd>
+      </dl>
+    </div>
+    <div class="foot"><span class="mark"><i></i>Mnemo</span><span>Thank you · 12 / 12</span></div>
+  </section>
+
+</div>
+
+</body>
+</html>
