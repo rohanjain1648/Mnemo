@@ -1,0 +1,14 @@
+# ---- Mnemo backend ----
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+python-dotenv>=1.0
+openai>=1.40           # OpenAI-compatible SDK, pointed at Alibaba Cloud DashScope (Qwen)
+httpx>=0.27
+
+# ---- The memory layer (the heart of the project) ----
+# Cognee powers the hybrid graph+vector memory, temporal cognification,
+# cross-session recall and the four operations (remember/recall/improve/forget).
+# Heavy install; the app degrades gracefully if it is not yet configured.
+cognee>=0.1.30
